@@ -206,7 +206,6 @@ func (e *Engine) searchFullText(req *SearchRequest) ([]SearchResult, int64, erro
 // searchFaceted performs metadata-based filtering
 func (e *Engine) searchFaceted(req *SearchRequest) ([]SearchResult, int64, error) {
 	var allResults []SearchResult
-	var totalCount int64
 
 	for dirPath, db := range e.databases {
 		// Get all files and apply filters
@@ -245,11 +244,9 @@ func (e *Engine) searchFaceted(req *SearchRequest) ([]SearchResult, int64, error
 
 			allResults = append(allResults, result)
 		}
-
-		totalCount += int64(len(allResults))
 	}
 
-	return allResults, totalCount, nil
+	return allResults, int64(len(allResults)), nil
 }
 
 // GetDocument retrieves a complete document
